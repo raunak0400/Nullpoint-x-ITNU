@@ -4,8 +4,9 @@ import os
 from typing import Dict, Any
 # Optional: import pandas as pd  # For CSV to DataFrame conversion
 
-# Replace with your actual OpenAQ API key (get from https://openaq.org/developers)
-API_KEY = '0b385d955d1fea5e8f82ecd2dceba0db5d610eae3a6a459d6237b0a895d45abc'
+# Read your API key from the environment instead of hard-coding it in the repo
+# (OpenAQ keys: https://openaq.org/developers). Example: export OPENAQ_API_KEY="your-key"
+API_KEY = os.environ.get("OPENAQ_API_KEY", "")
 
 
 def fetch_locations(api_key: str, endpoint: str = "https://api.twitter.com/1.1/geo/reverse_geocode.json") -> Dict[str, Any]:
